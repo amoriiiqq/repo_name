@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW - история и философия бренда</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --bmw-blue: #0066b2;
+            --bmw-dark-blue: #003c71;
+            --bmw-light-blue: #e6f2ff;
+            --bmw-gray: #f5f5f5;
+            --bmw-white: #ffffff;
+        }
+        
+        body {
+            background-color: var(--bmw-gray);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--bmw-blue) 0%, var(--bmw-dark-blue) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: var(--bmw-blue);
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: var(--bmw-dark-blue);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav a i {
+            margin-right: 8px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        section {
+            background: var(--bmw-white);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: var(--bmw-blue);
+            border-bottom: 2px solid var(--bmw-blue);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+        }
+        
+        h3 {
+            color: var(--bmw-dark-blue);
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+        
+        .image-card {
+            flex: 1 1 200px;
+            max-width: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .image-card .caption {
+            padding: 12px;
+            background: var(--bmw-light-blue);
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background-color: var(--bmw-blue);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: var(--bmw-light-blue);
+        }
+        
+        tr:hover {
+            background-color: #d4e7ff;
+        }
+        
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 2rem 0;
+        }
+        
+        .chart {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            background: var(--bmw-light-blue);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .chart-title {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--bmw-dark-blue);
+        }
+        
+        .bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .bar-label {
+            width: 150px;
+            font-weight: 500;
+        }
+        
+        .bar-value {
+            height: 30px;
+            background: var(--bmw-blue);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bar-value.bmw { width: 75%; }
+        .bar-value.mini { width: 15%; }
+        .bar-value.rolls { width: 5%; }
+        .bar-value.motorrad { width: 5%; }
+        
+        .principle {
+            display: flex;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+        
+        .principle-icon {
+            background: var(--bmw-blue);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+        
+        .principle-content {
+            flex: 1;
+        }
+        
+        .car-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            margin: 2rem 0;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            background: var(--bmw-dark-blue);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 10px;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            background: var(--bmw-blue);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .principle {
+                flex-direction: column;
+            }
+            
+            .principle-icon {
+                margin-bottom: 0.5rem;
+            }
+            
+            .image-card {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo">BMW</div>
+            <h1>Bayerische Motoren Werke</h1>
+        </div>
+        <p class="tagline">Компания, которая заставляет сердце биться чаще</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#history"><i class="fas fa-history"></i> История</a></li>
+            <li><a href="#brands"><i class="fas fa-copyright"></i> Бренды</a></li>
+            <li><a href="#philosophy"><i class="fas fa-brain"></i> Философия</a></li>
+            <li><a href="#future"><i class="fas fa-rocket"></i> Будущее</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <section id="intro">
+            <h2><i class="fas fa-star"></i> Легенда автомобилестроения</h2>
+            <p>С самого своего основания в 1917 году Bayerische Motoren Werke, или попросту BMW, стала синонимом инженерного совершенства, роскоши и той самой «радости за рулем». Это не просто производитель автомобилей — это целая философия, основанная на страсти к движению и инновациям.</p>
+            
+            <div class="image-gallery">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="BMW автомобиль">
+                    <div class="caption">Легендарные автомобили</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="BMW двигатель">
+                    <div class="caption">Инновационные технологии</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Качество BMW">
+                    <div class="caption">Высокое качество</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="history">
+            <h2><i class="fas fa-history"></i> От моторов для самолетов до легендарных автомобилей: Эволюция бренда</h2>
+            <p>История BMW — это путь от военных нужд к вершинам автомобилестроения. Мало кто знает, что начинала компания с производства авиационных двигателей, что и объясняет ее знаменитый логотип — стилизованный белый пропеллер на фоне голубого неба.</p>
+            
+            <div class="image-gallery">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Авиационные двигатели">
+                    <div class="caption">Авиационные двигатели</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Классический BMW">
+                    <div class="caption">Начало автопроизводства</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="BMW 1500">
+                    <div class="caption">BMW 1500 (1962)</div>
+                </div>
+            </div>
+            
+            <h3>Ключевые вехи в истории BMW</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Год</th>
+                        <th>Событие</th>
+                        <th>Значение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1917</strong></td>
+                        <td>Основание компании Bayerische Motoren Werke</td>
+                        <td>Начало производства авиационных двигателей.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1928</strong></td>
+                        <td>Приобретение автомобильного завода в Айзенахе</td>
+                        <td>Начало эры BMW как автопроизводителя.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1962</strong></td>
+                        <td>Представление модели <strong>BMW 1500</strong></td>
+                        <td>Рождение концепции «Нового класса» и спортивных седанов.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1994</strong></td>
+                        <td>Приобретение британской марки <strong>Rover Group</strong></td>
+                        <td>(Неудачная) попытка расширения портфолио.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1998</strong></td>
+                        <td>Приобретение бренда <strong>Rolls-Royce</strong></td>
+                        <td>Укрепление позиций на рынке ультра-люкс.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2013</strong></td>
+                        <td>Запуск суббренда <strong>BMW i</strong></td>
+                        <td>Начало новой эры с электромобилями (i3, i8).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="brands">
+            <h2><i class="fas fa-copyright"></i> Структура бренда: От минивэна до «Роллс-Ройса»</h2>
+            <p>BMW Group — это целая империя, которая удовлетворяет запросы самых разных клиентов. Каждый бренд в ее портфолио занимает свою уникальную нишу.</p>
+            
+            <div class="chart-container">
+                <div class="chart">
+                    <div class="chart-title">Структура продаж BMW Group по брендам (условные данные)</div>
+                    
+                    <div class="bar">
+                        <div class="bar-label">BMW</div>
+                        <div class="bar-value bmw">75%</div>
+                    </div>
+                    
+                    <div class="bar">
+                        <div class="bar-label">MINI</div>
+                        <div class="bar-value mini">15%</div>
+                    </div>
+                    
+                    <div class="bar">
+                        <div class="bar-label">Rolls-Royce</div>
+                        <div class="bar-value rolls">5%</div>
+                    </div>
+                    
+                    <div class="bar">
+                        <div class="bar-label">Motorrad (мотоциклы)</div>
+                        <div class="bar-value motorrad">5%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-gallery">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="BMW автомобиль">
+                    <div class="caption">BMW</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Mini Cooper">
+                    <div class="caption">MINI</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1629909613651-7e48d82e2b4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Rolls-Royce">
+                    <div class="caption">Rolls-Royce</div>
+                </div>
+            </div>
+            
+            <h3>Портфолио брендов BMW Group</h3>
+            <ul>
+                <li><strong>BMW</strong> — сердце группы. Это спортивные седаны, роскошные внедорожники (X-серии) и электромобили (i-серии).</li>
+                <li><strong>MINI</strong> — бренд, олицетворяющий британский шарм, компактность и индивидуальность.</li>
+                <li><strong>Rolls-Royce Motor Cars</strong> — вершина роскоши, эксклюзивности и ручной работы в автомобильном мире.</li>
+                <li><strong>BMW Motorrad</strong> — подразделение, производящее мотоциклы, которые продолжают традиции инноваций и качества.</li>
+            </ul>
+        </section>
+        
+        <section id="philosophy">
+            <h2><i class="fas fa-brain"></i> «Сделано в BMW»: Философия, которую чувствуешь за рулем</h2>
+            <p>Что же отличает BMW от десятков других марок? Несколько ключевых принципов:</p>
+            
+            <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="BMW за рулем" class="car-image">
+            
+            <div class="principle">
+                <div class="principle-icon">1</div>
+                <div class="principle-content">
+                    <h3>Радость от вождения (Freude am Fahren)</h3>
+                    <p>Это не просто слоган, а ДНК каждого автомобиля. Идеальная развесовка по осям (50/50), точная рулевая рейка и мощные, но эластичные двигатели создают уникальное ощущение слияния с машиной.</p>
+                </div>
+            </div>
+            
+            <div class="principle">
+                <div class="principle-icon">2</div>
+                <div class="principle-content">
+                    <h3>Опережающие инновации</h3>
+                    <p>От первых двигателей с системой VANOS до углеродного волокна в серийных моделях (i3) и передовой ассистенции водителя — BMW всегда смотрит в будущее.</p>
+                </div>
+            </div>
+            
+            <div class="principle">
+                <div class="principle-icon">3</div>
+                <div class="principle-content">
+                    <h3>Узнаваемый дизайн</h3>
+                    <p>«Почки» решетки радиатора (пусть и ставшие в последнее время огромными), двойные фары и стремительный силуэт делают любой BMW узнаваемым за версту.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="future">
+            <h2><i class="fas fa-rocket"></i> Будущее уже здесь: Электрификация и цифровизация</h2>
+            <p>BMW уверенно смотрит в завтрашний день. Стратегия «iNEXT» определяет путь компании, который включает:</p>
+            
+            <div class="image-gallery">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1593941707882-a5bba5331f6a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Электромобиль BMW">
+                    <div class="caption">Электрификация</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Автономное вождение">
+                    <div class="caption">Автономное вождение</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Цифровизация">
+                    <div class="caption">Цифровизация</div>
+                </div>
+            </div>
+            
+            <ul>
+                <li><strong>Массовую электрификацию:</strong> К 2030 году планируется, что каждый второй проданный автомобиль BMW будет полностью электрическим. Платформа «Neue Klasse» — это новая глава в истории электромобилей марки.</li>
+                <li><strong>Цифрового помощника:</strong> Голосовой ассистент BMW Intelligent Personal Assistant становится полноценным компаньоном для водителя.</li>
+                <li><strong>Автономное вождение:</strong> Компания активно тестирует и внедряет системы автономного движения, которые должны сделать поездки еще безопаснее и комфортнее.</li>
+            </ul>
+            
+            <p>BMW — это больше, чем просто машина. Это символ инженерной мысли, который прошел сквозь время, не растеряв своей страсти, и продолжает определять тенденции всего автомобильного мира. Это история, которая пишется прямо сейчас, и приглашение к ней присоединиться.</p>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p>© 2023 Информация о компании BMW. Этот сайт создан в образовательных целях.</p>
+            <p>Bayerische Motoren Werke AG — немецкий производитель автомобилей, мотоциклов, двигателей и велосипедов.</p>
+        </div>
+    </footer>
+</body>
+</html>
